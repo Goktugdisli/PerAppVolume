@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Per-App Volume</string>
+    <string name="xposed_description">Native per-app volume mixer inside SystemUI and AudioService (no Accessibility required).</string>
+</resources>

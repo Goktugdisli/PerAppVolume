@@ -1,0 +1,11 @@
+.gradle/
+build/
+app/build/
+out/
+local.properties
+.idea/
+*.iml
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
