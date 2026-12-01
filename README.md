@@ -1,19 +1,19 @@
 # Per-App Volume
 
-Native Android per-app volume mixer (`com.cepheus.perappvolume`) implemented as an Xposed / LSPosed / Vector module — **no Accessibility service** and **no hooks inside app or game processes**.
+Native Android per-app volume mixer **no Accessibility service** and **no hooks inside app or game processes, safe for anticheats**.
+Made for personal use with an llm, should work in every aosp based rom may also work in stock roms.
+
+My main use case was listening podcasts while playing games and set the volumes according to what i want to focus more, other than that may need some troubleshooting
 
 ## Features
 
-- **Per-app volume & mute** via `PlaybackActivityMonitor` (`IPlayer.setVolume`) in `system_server`
-- **Simultaneous multi-app audio** toggle (`MediaFocusControl`) so games and media don't auto-pause each other
-- **Translucent SystemUI volume overlay** attached alongside the stock volume dialog (`VolumeDialogImpl`)
-  - Live **Overlay scale** (`80%`, `90%`, `100%`, `110%`) and **Overlay opacity** (`20%`–`100%` in `5%` steps) controls under **Appearance**
-- **Material 3 / Material You UI** with adaptive & monochrome launcher icon, saved presets, and direct Binder IPC between `system_server`, `SystemUI`, and the app
+- **Per-app volume & mute** change volumes easily, without searching for a volume slider in every app
+- **Material 3 / Material You UI** matches your themes colors with a basic stock look
 
 ## Requirements
 
 - Android 10–15 (`minSdk 29`, `targetSdk 35`)
-- Root access with **LSPosed** or **Vector**
+- Root with **LSPosed**
 
 ## Installation
 
