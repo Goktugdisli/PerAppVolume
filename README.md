@@ -1,9 +1,8 @@
 # Per-App Volume
 
 Native Android per-app volume mixer **no Accessibility service** and **no hooks inside app or game processes, safe for anticheats**.
-Made for personal use with an llm, should work in every aosp based rom may also work in stock roms.
 
-My main use case was listening podcasts while playing games and set the volumes according to what i want to focus more, other than that may need some troubleshooting
+Made for personal use with an llm, should work in every aosp based rom may also work in stock roms that doesn't have this kind of feature.
 
 ## Features
 
