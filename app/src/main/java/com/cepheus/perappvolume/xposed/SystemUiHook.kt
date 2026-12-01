@@ -420,7 +420,7 @@ object SystemUiHook {
         holder = newHolder
 
         try {
-            SharedContract.sendCmd(ctx, SharedContract.CMD_PING_SYSUI)
+            SharedContract.sendCmdDirect(SharedContract.CMD_PING_SYSUI)
         } catch (_: Throwable) {
         }
     }
@@ -636,7 +636,7 @@ object SystemUiHook {
                 iconView?.alpha = if (app.muted) 0.45f else 1f
                 iconView?.setOnClickListener {
                     rescheduleDialogTimeout(h.dialogImpl)
-                    SharedContract.sendSetVolume(h.context, app.pkg, app.vol, !app.muted)
+                    SharedContract.sendSetVolume(app.pkg, app.vol, !app.muted)
                 }
             }
             return
@@ -695,7 +695,7 @@ object SystemUiHook {
                     val now = SystemClock.uptimeMillis()
                     if (isFinal || now - lastCommandSentMs >= 40L) {
                         lastCommandSentMs = now
-                        SharedContract.sendSetVolume(ctx, app.pkg, progress / 100f, false)
+                        SharedContract.sendSetVolume(app.pkg, progress / 100f, false)
                     }
                 },
                 onDragStateChanged = { dragging ->
@@ -715,7 +715,7 @@ object SystemUiHook {
                 alpha = if (app.muted) 0.45f else 1f
                 setOnClickListener {
                     rescheduleDialogTimeout(h.dialogImpl)
-                    SharedContract.sendSetVolume(ctx, app.pkg, app.vol, !app.muted)
+                    SharedContract.sendSetVolume(app.pkg, app.vol, !app.muted)
                 }
             }
 

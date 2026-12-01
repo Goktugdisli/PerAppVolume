@@ -1,6 +1,5 @@
 package com.cepheus.perappvolume.ui
 
-import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.res.ColorStateList
 import android.database.ContentObserver
@@ -108,7 +107,7 @@ class MainActivity : AppCompatActivity() {
         presetsContainer = findViewById(R.id.presetsContainer)
 
         btnRefresh.setOnClickListener {
-            SharedContract.sendCmd(this, SharedContract.CMD_REFRESH)
+            SharedContract.sendCmdDirect(SharedContract.CMD_REFRESH)
             renderState()
         }
 
@@ -132,23 +131,17 @@ class MainActivity : AppCompatActivity() {
 
         switchMultiFocus.setOnCheckedChangeListener { _, isChecked ->
             if (suppressUiEvents) return@setOnCheckedChangeListener
-            SharedContract.sendCmd(this, SharedContract.CMD_SET_MULTI_FOCUS) {
-                putExtra(SharedContract.EXTRA_BOOL, isChecked)
-            }
+            SharedContract.sendCmdDirect(SharedContract.CMD_SET_MULTI_FOCUS, enabled = isChecked)
         }
 
         switchAutoExpand.setOnCheckedChangeListener { _, isChecked ->
             if (suppressUiEvents) return@setOnCheckedChangeListener
-            SharedContract.sendCmd(this, SharedContract.CMD_SET_AUTO_EXPAND) {
-                putExtra(SharedContract.EXTRA_BOOL, isChecked)
-            }
+            SharedContract.sendCmdDirect(SharedContract.CMD_SET_AUTO_EXPAND, enabled = isChecked)
         }
 
         switchIgnoreSystem.setOnCheckedChangeListener { _, isChecked ->
             if (suppressUiEvents) return@setOnCheckedChangeListener
-            SharedContract.sendCmd(this, SharedContract.CMD_SET_IGNORE_SYSTEM) {
-                putExtra(SharedContract.EXTRA_BOOL, isChecked)
-            }
+            SharedContract.sendCmdDirect(SharedContract.CMD_SET_IGNORE_SYSTEM, enabled = isChecked)
         }
 
         scaleToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -211,7 +204,7 @@ class MainActivity : AppCompatActivity() {
                 .setTitle("Reset all saved volumes?")
                 .setMessage("All apps will return to 100% volume.")
                 .setPositiveButton("Reset") { _, _ ->
-                    SharedContract.sendCmd(this, SharedContract.CMD_CLEAR_PRESETS)
+                    SharedContract.sendCmdDirect(SharedContract.CMD_CLEAR_PRESETS)
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
@@ -232,7 +225,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        SharedContract.sendCmd(this, SharedContract.CMD_REFRESH)
+        SharedContract.sendCmdDirect(SharedContract.CMD_REFRESH)
         renderState()
     }
 
@@ -397,15 +390,13 @@ class MainActivity : AppCompatActivity() {
         btnMute.setImageResource(if (muted) R.drawable.ic_volume_off else R.drawable.ic_volume_up)
 
         btnMute.setOnClickListener {
-            SharedContract.sendSetVolume(this, pkg, vol, !muted)
+            SharedContract.sendSetVolume(pkg, vol, !muted)
         }
 
         if (showRemove) {
             btnRemove.visibility = View.VISIBLE
             btnRemove.setOnClickListener {
-                SharedContract.sendCmd(this, SharedContract.CMD_REMOVE_PRESET) {
-                    putExtra(SharedContract.EXTRA_PKG, pkg)
-                }
+                SharedContract.sendCmdDirect(SharedContract.CMD_REMOVE_PRESET, pkg = pkg)
             }
         }
 
@@ -417,7 +408,7 @@ class MainActivity : AppCompatActivity() {
             val now = SystemClock.uptimeMillis()
             if (now - lastSliderSendMs >= 45L) {
                 lastSliderSendMs = now
-                SharedContract.sendSetVolume(this@MainActivity, pkg, progress / 100f, false)
+                SharedContract.sendSetVolume(pkg, progress / 100f, false)
             }
         }
 
@@ -429,7 +420,7 @@ class MainActivity : AppCompatActivity() {
             override fun onStopTrackingTouch(sb: Slider) {
                 activeSliderDrags = (activeSliderDrags - 1).coerceAtLeast(0)
                 val progress = sb.value.roundToInt().coerceIn(0, 100)
-                SharedContract.sendSetVolume(this@MainActivity, pkg, progress / 100f, false)
+                SharedContract.sendSetVolume(pkg, progress / 100f, false)
                 if (activeSliderDrags == 0 && pendingRender) {
                     pendingRender = false
                     renderState()
@@ -535,7 +526,7 @@ class MainActivity : AppCompatActivity() {
 
         listView.setOnItemClickListener { _, _, position, _ ->
             val picked = filtered.getOrNull(position) ?: return@setOnItemClickListener
-            SharedContract.sendSetVolume(this, picked.second, 0.5f, false)
+            SharedContract.sendSetVolume(picked.second, 0.5f, false)
             Toast.makeText(this, "Added ${picked.first} at 50%", Toast.LENGTH_SHORT).show()
             dialog.dismiss()
         }

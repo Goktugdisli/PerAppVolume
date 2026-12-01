@@ -1,8 +1,6 @@
 package com.cepheus.perappvolume.shared
 
 import android.annotation.SuppressLint
-import android.content.Context
-import android.content.Intent
 import android.os.IBinder
 import android.os.Parcel
 import org.json.JSONArray
@@ -11,16 +9,9 @@ import org.json.JSONObject
 object SharedContract {
     const val MODULE_PKG = "com.cepheus.perappvolume"
     const val SETTINGS_STATE_KEY = "perappvol_state"
-    const val ACTION_CMD = "com.cepheus.perappvolume.ACTION_CMD"
 
     const val BINDER_TX_CODE = 0x00504156 // 'PAV'
     const val BINDER_TOKEN = "com.cepheus.perappvolume.IPC"
-
-    const val EXTRA_CMD = "cmd"
-    const val EXTRA_PKG = "pkg"
-    const val EXTRA_VOL = "vol"
-    const val EXTRA_MUTED = "muted"
-    const val EXTRA_BOOL = "enabled"
 
     const val CMD_SET_VOL = "set_vol"
     const val CMD_REMOVE_PRESET = "remove_preset"
@@ -215,18 +206,7 @@ object SharedContract {
         }
     }
 
-    fun sendCmd(@Suppress("UNUSED_PARAMETER") context: Context, cmd: String, block: Intent.() -> Unit = {}): Boolean {
-        val extras = Intent().apply(block)
-        return sendCmdDirect(
-            cmd = cmd,
-            pkg = extras.getStringExtra(EXTRA_PKG) ?: "",
-            vol = extras.getFloatExtra(EXTRA_VOL, 1f),
-            muted = extras.getBooleanExtra(EXTRA_MUTED, false),
-            enabled = extras.getBooleanExtra(EXTRA_BOOL, false)
-        )
-    }
-
-    fun sendSetVolume(@Suppress("UNUSED_PARAMETER") context: Context, pkg: String, vol: Float, muted: Boolean): Boolean {
+    fun sendSetVolume(pkg: String, vol: Float, muted: Boolean): Boolean {
         return sendCmdDirect(
             cmd = CMD_SET_VOL,
             pkg = pkg,
