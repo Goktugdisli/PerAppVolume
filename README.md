@@ -1,4 +1,4 @@
-# Per-App Volume
+# <img src="assets/icon.svg" width="36" align="absmiddle" alt="Per-App Volume icon" /> Per-App Volume
 
 Native Android per-app volume mixer **no Accessibility service** and **no hooks inside app or game processes, safe for anticheats**.
 
